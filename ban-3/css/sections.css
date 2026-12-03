@@ -1,0 +1,72 @@
+/* Hiệu ứng chuyển động các phần sau màn đầu (dùng chung 2 bản) – chỉ bật khi có class .fx */
+
+/* Chữ hiện dần */
+.fx .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.fx .rv.in{opacity:1;transform:none}
+.fx .h2.rv{opacity:1;transform:none;transition:none}
+.fx .h2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.22em .05em .08em;margin:-.22em -.05em -.08em}
+.fx .h2 .wi{display:inline-block;transform:translateY(118%) rotate(5deg);transform-origin:0 100%;transition:transform 1.05s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.fx .h2.in .wi{transform:none}
+.fx .eyebrow.rv{transform:translateX(-24px)}
+.fx .eyebrow.rv.in{transform:none}
+
+/* Về ProXi: chữ nền chạy ngang + thẻ lật lên */
+.fx #ve-proxi{position:relative;overflow-x:clip}
+.bg-word{position:absolute;left:0;top:50%;white-space:nowrap;pointer-events:none;z-index:0;font:800 clamp(120px,19vw,300px)/1 var(--f-head);font-stretch:110%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(10,15,46,.09);will-change:transform}
+.fx #ve-proxi .wrap{position:relative;z-index:1}
+.fx .why{will-change:transform,opacity;transform-origin:50% 100%}
+.fx .about-l{will-change:transform}
+
+/* Nghệ sĩ: băng phim trượt ngang */
+.fx #nghe-si{overflow-x:clip}
+.fx .artists{position:relative}
+.fx .artist{will-change:transform,opacity;transform-origin:50% 60%}
+.fx .artist .ph svg{transform:translateX(var(--px,0));transition:none}
+.ns-bar{height:3px;border-radius:3px;background:rgba(10,15,46,.08);margin-top:34px;overflow:hidden}
+.ns-bar i{display:block;height:100%;background:var(--g-xin);transform-origin:0 50%;transform:scaleX(.04)}
+.fx #nghe-si.pin{padding:0}
+.fx #nghe-si.pin .wrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.fx #nghe-si.pin .artists{display:flex;gap:28px;grid-template-columns:none;will-change:transform}
+.fx #nghe-si.pin .artist{flex:0 0 clamp(230px,21vw,320px)}
+.fx #nghe-si.pin .sub{margin-bottom:36px}
+
+/* Dịch vụ: thẻ chồng rồi xoè ra, nghiêng theo chuột */
+.fx #dich-vu,.fx #quy-trinh{overflow-x:clip}
+.fx .plans{position:relative}
+.fx .plan{will-change:transform;transform-style:preserve-3d;position:relative;overflow:hidden}
+.fx .plan::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .3s}
+.fx .plan:hover::after{opacity:1}
+.fx .plan:not(.main)::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(1,90,252,.08),rgba(1,90,252,0) 45%)}
+.fx .plan li.rv{transform:translateX(-14px)}
+.fx .plan li.rv.in{transform:none}
+
+/* Quy trình: đường nối tự vẽ, bước sáng dần */
+.fx .steps{position:relative}
+.fx .steps li::before{display:none}
+.st-track{position:absolute;background:rgba(10,15,46,.08);border-radius:2px;z-index:0}
+.st-track i{position:absolute;inset:0;background:var(--g-xin);transform-origin:0 0;transform:scaleX(0)}
+.fx .steps li{z-index:1}
+.fx .steps span{background:#e9ecf4;color:var(--slate);box-shadow:0 0 0 6px #fff;transform:scale(.78);transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .4s,color .4s,box-shadow .4s}
+.fx .steps li.on span{background:var(--g-xin);color:#fff;transform:scale(1);box-shadow:0 0 0 6px #fff,0 10px 26px rgba(253,116,4,.38)}
+.fx .steps h3,.fx .steps p{opacity:.28;transform:translateY(12px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.fx .steps li.on h3,.fx .steps li.on p{opacity:1;transform:none}
+.fx .steps li.on p{transition-delay:.08s}
+
+/* Liên hệ: dải chữ chạy + nền theo chuột */
+.fx #lien-he{position:relative;overflow:hidden}
+.fx #lien-he::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,40%),rgba(253,116,4,.12),rgba(1,90,252,.06) 40%,transparent 70%)}
+.fx #lien-he .wrap{position:relative}
+.mq{position:relative;overflow:hidden;margin:-20px 0 70px;padding:10px 0;border-block:1px solid rgba(10,15,46,.08)}
+.mq-t{display:flex;width:max-content;will-change:transform}
+.mq-t span{white-space:nowrap;font:600 clamp(34px,5vw,72px)/1.25 var(--f-head);font-stretch:95%;letter-spacing:-.01em;padding-right:.3em;background:var(--g-xin);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx #lien-he .h2{will-change:transform;transform-origin:50% 100%}
+.fx #lien-he .pill.big{transition:translate 0s,transform .2s}
+
+@media (max-width:899px){
+  .fx .artist{flex:0 0 62%}
+  .ns-bar{margin:22px 0 0}
+}
+@media (max-width:767px){
+  .mq{margin:-10px 0 44px}
+  .bg-word{font-size:34vw}
+}

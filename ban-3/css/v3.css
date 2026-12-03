@@ -1,0 +1,45 @@
+/* Bản 3 – mạch phim 3D liền, nội dung các phần trình bày như bản 1, nền 3D chạy phía sau */
+#scroll-space{height:660vh}
+#webgl{z-index:2}
+
+/* nội dung trong suốt để thấy ảnh 3D biến hình phía sau */
+#noi-dung{background:transparent}
+#noi-dung::before{display:none}
+.sec.alt,.contact{background:transparent}
+
+/* Về ProXi: nền kính mờ sau chữ cho dễ đọc khi dải ảnh lượn phía sau */
+#ve-proxi .about-l{background:rgba(246,244,240,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:26px;padding:clamp(24px,3vw,40px);box-shadow:0 20px 60px rgba(10,15,46,.06)}
+
+/* Nghệ sĩ: khung ảnh để trống – ảnh website 3D bay vào nằm đúng khung */
+.artist .ph{aspect-ratio:16/10;border-radius:12px;background:none!important;box-shadow:none}
+.artist .ph svg{display:none}
+.artist:hover .ph{box-shadow:none}
+.fx #nghe-si.pin .artist{flex:0 0 clamp(340px,30vw,470px)}
+@media (max-width:899px){.fx .artist{flex:0 0 84%}}
+.artist b,.artist span{text-shadow:0 1px 0 rgba(246,244,240,.8)}
+
+/* Dịch vụ: vệt sáng màu thương hiệu lướt ngang phía sau các thẻ gói theo nhịp cuộn */
+#dich-vu{position:relative}
+#dich-vu::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(38% 46% at calc(8% + var(--sp,0) * 84%) 58%,rgba(253,116,4,.22),rgba(226,11,111,.10) 45%,rgba(1,90,252,0) 72%),
+             radial-gradient(30% 40% at calc(92% - var(--sp,0) * 80%) 30%,rgba(1,90,252,.12),rgba(1,90,252,0) 70%)}
+#dich-vu>.wrap{z-index:1}
+
+/* Quy trình + Liên hệ: nền kính nhẹ để chữ nổi trên ảnh 3D */
+#lien-he .wrap{position:relative}
+
+/* logo đổi màu khi nền tối (giữ cho tương thích) */
+.brand{position:relative;display:block;height:30px}
+.brand img{transition:opacity .3s}
+.brand .lg-light{position:absolute;inset:0;opacity:0}
+
+@media (max-width:767px){
+  #hero .hint{white-space:nowrap}
+}
+
+/* Máy tính: Về ProXi và Dịch vụ đứng lại một nhịp (ghim) để ảnh 3D kịp biến hình phía sau, rồi mới trôi tiếp */
+@media (min-width:900px) and (min-height:640px){
+  #ve-proxi,#dich-vu{min-height:210vh;padding:0}
+  #ve-proxi>.wrap,#dich-vu>.wrap,.fx #ve-proxi>.wrap,.fx #dich-vu>.wrap{position:sticky;z-index:1;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 40px}
+  #ve-proxi>.wrap,.fx #ve-proxi>.wrap{display:grid;align-content:center}
+}
